@@ -31,47 +31,74 @@
               sapienza: {
                 DEFAULT: "#822433",
                 dark: "#661a26",
-                light: "#f9ecef",
+                light: "#fdf2f4",
               },
-              slateink: "#111827",
+              slateink: "#0f172a",
             },
           },
         },
       };
     </script>
+    <style>
+      .bg-dot-grid {
+        background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      @keyframes pulse-node {
+        0%,
+        100% {
+          opacity: 0.45;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.9;
+          transform: scale(1.06);
+        }
+      }
+      .node-pulse {
+        animation: pulse-node 3.5s ease-in-out infinite;
+        transform-origin: center;
+      }
+    </style>
   </head>
   <body
-    class="bg-[#fafafa] text-[#111827] font-sans antialiased selection:bg-[#822433]/15 selection:text-[#822433]"
+    class="bg-[#f8fafc] text-[#0f172a] font-sans antialiased selection:bg-[#822433]/15 selection:text-[#822433]"
   >
     <!-- ===================================================================== -->
     <!-- STICKY NAVIGATION BAR                                                 -->
     <!-- ===================================================================== -->
     <header
-      class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200/80"
+      class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80"
     >
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
           <!-- Brand / Logo -->
-          <a href="#top" class="flex items-center gap-2.5 group">
+          <a href="#top" class="flex items-center gap-3 group">
             <span
-              class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#822433] text-white font-mono font-semibold text-sm tracking-tight shadow-sm group-hover:bg-[#661a26] transition-colors"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#822433] text-white font-mono font-semibold text-sm tracking-tight shadow-sm group-hover:bg-[#661a26] transition-colors"
             >
               DS²
             </span>
-            <span
-              class="font-semibold text-gray-900 tracking-tight text-sm sm:text-base"
-            >
-              DS² <span class="text-gray-300 font-light mx-1">|</span>
-              <span class="text-gray-600 font-medium">DS Square</span>
-            </span>
+            <div class="leading-tight">
+              <span
+                class="block font-semibold text-slate-900 tracking-tight text-sm sm:text-base"
+              >
+                DS Square
+              </span>
+              <span
+                class="hidden sm:block text-[11px] font-medium text-slate-500"
+              >
+                Sapienza University of Rome
+              </span>
+            </div>
           </a>
 
           <!-- Desktop Navigation -->
           <nav
-            class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-600"
+            class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
           >
-            <a href="#about" class="hover:text-[#822433] transition-colors"
-              >About</a
+            <a href="#pillars" class="hover:text-[#822433] transition-colors"
+              >Research</a
             >
             <a href="#projects" class="hover:text-[#822433] transition-colors"
               >Projects</a
@@ -86,7 +113,7 @@
             >
             <a
               href="#contact"
-              class="px-3.5 py-1.5 rounded-lg bg-gray-900 text-white hover:bg-[#822433] transition-colors"
+              class="px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-[#822433] transition-colors"
               >Contact</a
             >
           </nav>
@@ -97,7 +124,7 @@
             type="button"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
-            class="md:hidden p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#822433]/30"
+            class="md:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#822433]/30"
           >
             <svg
               id="menu-icon-open"
@@ -134,27 +161,27 @@
       <!-- Mobile Navigation Drawer -->
       <div
         id="mobile-menu"
-        class="hidden md:hidden border-t border-gray-200 bg-white"
+        class="hidden md:hidden border-t border-slate-200 bg-white"
       >
         <div class="px-4 py-3 space-y-1">
           <a
-            href="#about"
-            class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#822433]"
-            >About</a
+            href="#pillars"
+            class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#822433]"
+            >Research</a
           >
           <a
             href="#projects"
-            class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#822433]"
+            class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#822433]"
             >Projects</a
           >
           <a
             href="#members"
-            class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#822433]"
+            class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#822433]"
             >Members</a
           >
           <a
             href="#publications"
-            class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#822433]"
+            class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#822433]"
             >Publications</a
           >
           <a
@@ -167,57 +194,263 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- HERO SECTION                                                          -->
+    <!-- ASYMMETRIC HERO SECTION                                               -->
     <!-- ===================================================================== -->
     <main id="top">
-      <section id="about" class="bg-white border-b border-gray-200/80">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-          <div class="max-w-3xl">
-            <!-- Monospace Eyebrow -->
-            <p
-              class="font-mono text-xs sm:text-sm text-[#822433] font-medium tracking-wide mb-4"
-            >
-              [ dependable systems · distributed algorithms · cybersecurity ]
-            </p>
-
-            <!-- Main Title -->
-            <h1
-              class="text-3xl sm:text-5xl font-bold tracking-tight text-gray-900 leading-tight mb-4"
-            >
-              DS² — DS Square Research Group
-            </h1>
-
-            <!-- Subtitle -->
-            <p class="text-lg sm:text-xl text-gray-700 font-medium mb-6">
-              Dependable and Secure Distributed Systems at Sapienza University
-              of Rome.
-            </p>
-
-            <!-- Description -->
-            <p class="text-base text-gray-600 leading-relaxed mb-8">
-              Based at the Department of Computer, Control and Management
-              Engineering (DIAG), our group investigates the theoretical
-              foundations and practical engineering of resilient, trustworthy
-              computing. Our research spans fault-tolerant distributed
-              algorithms, formal system modeling, cybersecurity, threat modeling
-              (STRIDE, Attack Trees, Attack Graphs), smart contract risk
-              analysis, and AI security governance.
-            </p>
-
-            <!-- Call to Action Buttons -->
-            <div class="flex flex-wrap items-center gap-3.5">
-              <a
-                href="#projects"
-                class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#822433] text-white text-sm font-medium hover:bg-[#661a26] transition-all shadow-sm"
+      <section
+        id="about"
+        class="relative bg-white border-b border-slate-200/80 overflow-hidden"
+      >
+        <div
+          class="absolute inset-0 bg-dot-grid opacity-45 pointer-events-none"
+        ></div>
+        <div
+          class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Column: Mission & CTAs -->
+            <div class="lg:col-span-7">
+              <span
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#822433]/10 text-[#822433] text-xs font-semibold uppercase tracking-wider mb-5"
               >
-                Learn more about us →
-              </a>
-              <a
-                href="#publications"
-                class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-white text-gray-800 border border-gray-300 text-sm font-medium hover:border-gray-400 hover:bg-gray-50 transition-all"
+                DS² Research Group · DIAG Sapienza
+              </span>
+
+              <h1
+                class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.15] mb-5"
               >
-                View Publications
-              </a>
+                Dependable &amp; Secure Distributed Systems
+              </h1>
+
+              <p
+                class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl"
+              >
+                At Sapienza University of Rome, we investigate the theoretical
+                foundations and practical engineering of resilient
+                computing—spanning fault-tolerant architectures, formal threat
+                modeling, smart contract risk analysis, and AI security
+                governance.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#pillars"
+                  class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#822433] text-white text-sm font-medium hover:bg-[#661a26] transition-all shadow-sm"
+                >
+                  Explore Research →
+                </a>
+                <a
+                  href="#publications"
+                  class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white text-slate-800 border border-slate-300 text-sm font-medium hover:border-slate-400 hover:bg-slate-50 transition-all"
+                >
+                  Publications
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Animated SVG Consensus Node Topology -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div
+                class="w-full max-w-sm rounded-2xl bg-slate-50/90 border border-slate-200/90 p-6 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="font-mono text-[11px] uppercase tracking-wider text-slate-500"
+                    >Consensus Topology</span
+                  >
+                  <span
+                    class="inline-flex items-center gap-1.5 font-mono text-[11px] text-teal-700"
+                  >
+                    <span
+                      class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"
+                    ></span>
+                    BFT Active
+                  </span>
+                </div>
+                <svg
+                  viewBox="0 0 320 260"
+                  class="w-full h-auto"
+                  aria-label="Distributed consensus network topology diagram"
+                >
+                  <!-- Network Edges -->
+                  <g stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4">
+                    <line x1="160" y1="45" x2="65" y2="115" />
+                    <line x1="160" y1="45" x2="255" y2="115" />
+                    <line x1="65" y1="115" x2="95" y2="210" />
+                    <line x1="255" y1="115" x2="225" y2="210" />
+                    <line x1="95" y1="210" x2="225" y2="210" />
+                    <line x1="65" y1="115" x2="255" y2="115" />
+                    <line x1="160" y1="45" x2="160" y2="135" />
+                    <line x1="65" y1="115" x2="160" y2="135" />
+                    <line x1="255" y1="115" x2="160" y2="135" />
+                    <line x1="95" y1="210" x2="160" y2="135" />
+                    <line x1="225" y1="210" x2="160" y2="135" />
+                  </g>
+
+                  <!-- Central Coordinator / Quorum Node -->
+                  <circle
+                    cx="160"
+                    cy="135"
+                    r="24"
+                    fill="#822433"
+                    fill-opacity="0.12"
+                    class="node-pulse"
+                  />
+                  <circle cx="160" cy="135" r="15" fill="#822433" />
+                  <text
+                    x="160"
+                    y="139"
+                    text-anchor="middle"
+                    fill="#ffffff"
+                    font-family="JetBrains Mono, monospace"
+                    font-size="10"
+                    font-weight="600"
+                  >
+                    Q0
+                  </text>
+
+                  <!-- Outer Replica Nodes -->
+                  <g>
+                    <circle cx="160" cy="45" r="13" fill="#0f172a" />
+                    <text
+                      x="160"
+                      y="49"
+                      text-anchor="middle"
+                      fill="#ffffff"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="9"
+                    >
+                      N1
+                    </text>
+
+                    <circle cx="65" cy="115" r="13" fill="#0f172a" />
+                    <text
+                      x="65"
+                      y="119"
+                      text-anchor="middle"
+                      fill="#ffffff"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="9"
+                    >
+                      N2
+                    </text>
+
+                    <circle cx="255" cy="115" r="13" fill="#0f172a" />
+                    <text
+                      x="255"
+                      y="119"
+                      text-anchor="middle"
+                      fill="#ffffff"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="9"
+                    >
+                      N3
+                    </text>
+
+                    <circle cx="95" cy="210" r="13" fill="#0f172a" />
+                    <text
+                      x="95"
+                      y="214"
+                      text-anchor="middle"
+                      fill="#ffffff"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="9"
+                    >
+                      N4
+                    </text>
+
+                    <circle cx="225" cy="210" r="13" fill="#0d9488" />
+                    <text
+                      x="225"
+                      y="214"
+                      text-anchor="middle"
+                      fill="#ffffff"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="9"
+                    >
+                      N5
+                    </text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- RESEARCH PILLARS SECTION (3-COLUMN GRID)                            -->
+      <!-- =================================================================== -->
+      <section id="pillars" class="py-16 sm:py-20 border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="border-l-4 border-[#822433] pl-4 mb-10">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-[#822433]"
+              >Core Focus</span
+            >
+            <h2
+              class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1"
+            >
+              Research Pillars
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Pillar 1 -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs"
+            >
+              <div
+                class="w-10 h-10 rounded-xl bg-[#822433]/10 text-[#822433] flex items-center justify-center font-mono font-semibold text-sm mb-4"
+              >
+                01
+              </div>
+              <h3 class="text-lg font-semibold text-slate-900 mb-2">
+                Dependable Distributed Systems
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Fault-tolerant distributed algorithms, Byzantine consensus
+                protocols, and formal verification of asynchronous and partially
+                synchronous systems.
+              </p>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs"
+            >
+              <div
+                class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-mono font-semibold text-sm mb-4"
+              >
+                02
+              </div>
+              <h3 class="text-lg font-semibold text-slate-900 mb-2">
+                Security &amp; Threat Modeling
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Systematic risk assessment using STRIDE, Attack Trees, and
+                Attack Graphs to uncover multi-step adversary paths in critical
+                infrastructures.
+              </p>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs"
+            >
+              <div
+                class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-mono font-semibold text-sm mb-4"
+              >
+                03
+              </div>
+              <h3 class="text-lg font-semibold text-slate-900 mb-2">
+                Smart Contracts &amp; AI Governance
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Quantitative risk modeling for decentralized finance protocols
+                alongside technical and regulatory-aligned AI security
+                governance.
+              </p>
             </div>
           </div>
         </div>
@@ -226,16 +459,18 @@
       <!-- =================================================================== -->
       <!-- SELECTED PROJECTS SECTION                                           -->
       <!-- =================================================================== -->
-      <section id="projects" class="py-16 sm:py-20 border-b border-gray-200/80">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="mb-10">
-            <p
-              class="font-mono text-xs sm:text-sm text-[#822433] font-medium mb-2"
+      <section
+        id="projects"
+        class="py-16 sm:py-20 bg-white border-b border-slate-200/80"
+      >
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="border-l-4 border-[#822433] pl-4 mb-10">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-[#822433]"
+              >Initiatives</span
             >
-              [projects]
-            </p>
             <h2
-              class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900"
+              class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1"
             >
               Selected Projects
             </h2>
@@ -244,23 +479,22 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Project 1 -->
             <article
-              class="bg-white rounded-xl border border-gray-200 p-6 hover:border-gray-300 hover:shadow-sm transition-all flex flex-col justify-between"
+              class="bg-[#f8fafc] rounded-2xl border border-slate-200 p-6 hover:border-slate-300 transition-all flex flex-col justify-between"
             >
               <div>
-                <div class="flex flex-wrap gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-4">
                   <span
-                    class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-xs"
-                    >Distributed Algorithms</span
+                    class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200/70 font-mono text-xs font-medium"
+                    >Active</span
                   >
-                  <span
-                    class="px-2.5 py-0.5 rounded-md bg-[#822433]/10 text-[#822433] font-mono text-xs"
-                    >Byzantine Fault Tolerance</span
+                  <span class="font-mono text-xs text-slate-400"
+                    >BFT · Consensus</span
                   >
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">
                   Fault-Tolerant Distributed Systems &amp; Consensus
                 </h3>
-                <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
                   Designing and formally verifying asynchronous and partially
                   synchronous consensus protocols capable of withstanding
                   Byzantine failures, network partitions, and dynamic membership
@@ -268,44 +502,47 @@
                 </p>
               </div>
               <div
-                class="flex items-center gap-4 pt-4 border-t border-gray-100 text-xs font-mono"
+                class="flex items-center justify-between pt-4 border-t border-slate-200/80"
               >
+                <div class="flex flex-wrap gap-1.5">
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-mono text-[11px]"
+                    >Distributed Algorithms</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-mono text-[11px]"
+                    >TLA+</span
+                  >
+                </div>
                 <a
                   href="https://github.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-gray-700 hover:text-[#822433] inline-flex items-center gap-1.5 transition-colors"
+                  class="font-mono text-xs text-[#822433] hover:underline shrink-0"
                 >
-                  <span>GitHub</span> ↗
-                </a>
-                <a
-                  href="#publications"
-                  class="text-gray-500 hover:text-[#822433] inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Related Papers</span> →
+                  GitHub ↗
                 </a>
               </div>
             </article>
 
             <!-- Project 2 -->
             <article
-              class="bg-white rounded-xl border border-gray-200 p-6 hover:border-gray-300 hover:shadow-sm transition-all flex flex-col justify-between"
+              class="bg-[#f8fafc] rounded-2xl border border-slate-200 p-6 hover:border-slate-300 transition-all flex flex-col justify-between"
             >
               <div>
-                <div class="flex flex-wrap gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-4">
                   <span
-                    class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-xs"
-                    >Smart Contracts</span
+                    class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 font-mono text-xs font-medium"
+                    >Open Source</span
                   >
-                  <span
-                    class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 font-mono text-xs"
-                    >Risk Analysis</span
+                  <span class="font-mono text-xs text-slate-400"
+                    >DeFi · Risk</span
                   >
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">
                   Quantitative Risk Modeling for Smart Contracts
                 </h3>
-                <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
                   Developing probabilistic and formal risk assessment frameworks
                   to evaluate smart contract vulnerabilities, economic exploit
                   surfaces, and decentralized finance (DeFi) protocol
@@ -313,109 +550,119 @@
                 </p>
               </div>
               <div
-                class="flex items-center gap-4 pt-4 border-t border-gray-100 text-xs font-mono"
+                class="flex items-center justify-between pt-4 border-t border-slate-200/80"
               >
+                <div class="flex flex-wrap gap-1.5">
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-mono text-[11px]"
+                    >Smart Contracts</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-mono text-[11px]"
+                    >Risk Analysis</span
+                  >
+                </div>
                 <a
                   href="https://github.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-gray-700 hover:text-[#822433] inline-flex items-center gap-1.5 transition-colors"
+                  class="font-mono text-xs text-[#822433] hover:underline shrink-0"
                 >
-                  <span>GitHub</span> ↗
-                </a>
-                <a
-                  href="#publications"
-                  class="text-gray-500 hover:text-[#822433] inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Related Papers</span> →
+                  GitHub ↗
                 </a>
               </div>
             </article>
 
             <!-- Project 3 -->
             <article
-              class="bg-white rounded-xl border border-gray-200 p-6 hover:border-gray-300 hover:shadow-sm transition-all flex flex-col justify-between"
+              class="bg-[#f8fafc] rounded-2xl border border-slate-200 p-6 hover:border-slate-300 transition-all flex flex-col justify-between"
             >
               <div>
-                <div class="flex flex-wrap gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-4">
                   <span
-                    class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-xs"
-                    >STRIDE</span
+                    class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200/70 font-mono text-xs font-medium"
+                    >Active</span
                   >
-                  <span
-                    class="px-2.5 py-0.5 rounded-md bg-[#822433]/10 text-[#822433] font-mono text-xs"
-                    >Attack Graphs</span
+                  <span class="font-mono text-xs text-slate-400"
+                    >STRIDE · Graphs</span
                   >
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">
                   Threat Modeling &amp; Attack Graph Analysis
                 </h3>
-                <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
                   Automated methodologies combining STRIDE, Attack Trees, and
                   Attack Graphs to systematically identify multi-step adversary
                   paths and prioritize mitigations in critical infrastructures.
                 </p>
               </div>
               <div
-                class="flex items-center gap-4 pt-4 border-t border-gray-100 text-xs font-mono"
+                class="flex items-center justify-between pt-4 border-t border-slate-200/80"
               >
+                <div class="flex flex-wrap gap-1.5">
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-mono text-[11px]"
+                    >STRIDE</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-mono text-[11px]"
+                    >Attack Graphs</span
+                  >
+                </div>
                 <a
                   href="https://github.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-gray-700 hover:text-[#822433] inline-flex items-center gap-1.5 transition-colors"
+                  class="font-mono text-xs text-[#822433] hover:underline shrink-0"
                 >
-                  <span>GitHub</span> ↗
-                </a>
-                <a
-                  href="#publications"
-                  class="text-gray-500 hover:text-[#822433] inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Related Papers</span> →
+                  GitHub ↗
                 </a>
               </div>
             </article>
 
             <!-- Project 4 -->
             <article
-              class="bg-white rounded-xl border border-gray-200 p-6 hover:border-gray-300 hover:shadow-sm transition-all flex flex-col justify-between"
+              class="bg-[#f8fafc] rounded-2xl border border-slate-200 p-6 hover:border-slate-300 transition-all flex flex-col justify-between"
             >
               <div>
-                <div class="flex flex-wrap gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-4">
                   <span
-                    class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-xs"
-                    >AI Governance</span
+                    class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 font-mono text-xs font-medium"
+                    >Open Source</span
                   >
-                  <span
-                    class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 font-mono text-xs"
-                    >Resilient Systems</span
+                  <span class="font-mono text-xs text-slate-400"
+                    >AI · Governance</span
                   >
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">
                   AI Security Governance &amp; Resilient Architectures
                 </h3>
-                <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
                   Establishing technical and regulatory-aligned governance
                   frameworks for trustworthy AI systems, focusing on adversarial
                   robustness, auditability, and secure deployment pipelines.
                 </p>
               </div>
               <div
-                class="flex items-center gap-4 pt-4 border-t border-gray-100 text-xs font-mono"
+                class="flex items-center justify-between pt-4 border-t border-slate-200/80"
               >
+                <div class="flex flex-wrap gap-1.5">
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-mono text-[11px]"
+                    >AI Governance</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-mono text-[11px]"
+                    >Auditability</span
+                  >
+                </div>
                 <a
                   href="https://github.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-gray-700 hover:text-[#822433] inline-flex items-center gap-1.5 transition-colors"
+                  class="font-mono text-xs text-[#822433] hover:underline shrink-0"
                 >
-                  <span>GitHub</span> ↗
-                </a>
-                <a
-                  href="#publications"
-                  class="text-gray-500 hover:text-[#822433] inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Related Papers</span> →
+                  GitHub ↗
                 </a>
               </div>
             </article>
@@ -426,19 +673,15 @@
       <!-- =================================================================== -->
       <!-- MEMBERS SECTION                                                     -->
       <!-- =================================================================== -->
-      <section
-        id="members"
-        class="py-16 sm:py-20 bg-white border-b border-gray-200/80"
-      >
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="mb-10">
-            <p
-              class="font-mono text-xs sm:text-sm text-[#822433] font-medium mb-2"
+      <section id="members" class="py-16 sm:py-20 border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="border-l-4 border-[#822433] pl-4 mb-10">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider text-[#822433]"
+              >Team</span
             >
-              [people]
-            </p>
             <h2
-              class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900"
+              class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1"
             >
               Members
             </h2>
@@ -448,7 +691,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <!-- Member Card 1: Faculty -->
             <div
-              class="rounded-xl border border-gray-200 bg-[#fafafa] p-5 hover:border-gray-300 transition-colors"
+              class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors"
             >
               <div class="flex items-center gap-3.5 mb-3">
                 <div
@@ -457,7 +700,7 @@
                   LB
                 </div>
                 <div>
-                  <h3 class="font-semibold text-gray-900 text-base">
+                  <h3 class="font-semibold text-slate-900 text-base">
                     Prof. Leonardo B.
                   </h3>
                   <p class="text-xs font-mono text-[#822433]">
@@ -465,7 +708,7 @@
                   </p>
                 </div>
               </div>
-              <p class="text-sm text-gray-600 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Distributed algorithms, fault tolerance, and formal verification
                 of dependable systems.
               </p>
@@ -473,7 +716,7 @@
 
             <!-- Member Card 2: Faculty -->
             <div
-              class="rounded-xl border border-gray-200 bg-[#fafafa] p-5 hover:border-gray-300 transition-colors"
+              class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors"
             >
               <div class="flex items-center gap-3.5 mb-3">
                 <div
@@ -482,7 +725,7 @@
                   MR
                 </div>
                 <div>
-                  <h3 class="font-semibold text-gray-900 text-base">
+                  <h3 class="font-semibold text-slate-900 text-base">
                     Prof. Marco R.
                   </h3>
                   <p class="text-xs font-mono text-[#822433]">
@@ -490,7 +733,7 @@
                   </p>
                 </div>
               </div>
-              <p class="text-sm text-gray-600 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Cybersecurity, threat modeling, attack graphs, and critical
                 infrastructure protection.
               </p>
@@ -498,16 +741,16 @@
 
             <!-- Member Card 3: Postdoc -->
             <div
-              class="rounded-xl border border-gray-200 bg-[#fafafa] p-5 hover:border-gray-300 transition-colors"
+              class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors"
             >
               <div class="flex items-center gap-3.5 mb-3">
                 <div
-                  class="w-11 h-11 rounded-full bg-slate-700 text-white font-mono font-semibold text-sm flex items-center justify-center shrink-0"
+                  class="w-11 h-11 rounded-full bg-teal-700 text-white font-mono font-semibold text-sm flex items-center justify-center shrink-0"
                 >
                   EC
                 </div>
                 <div>
-                  <h3 class="font-semibold text-gray-900 text-base">
+                  <h3 class="font-semibold text-slate-900 text-base">
                     Dr. Elena C.
                   </h3>
                   <p class="text-xs font-mono text-slate-600">
@@ -515,7 +758,7 @@
                   </p>
                 </div>
               </div>
-              <p class="text-sm text-gray-600 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Quantitative risk modeling for smart contracts and decentralized
                 consensus protocols.
               </p>
@@ -523,22 +766,22 @@
 
             <!-- Member Card 4: PhD Student -->
             <div
-              class="rounded-xl border border-gray-200 bg-[#fafafa] p-5 hover:border-gray-300 transition-colors"
+              class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors"
             >
               <div class="flex items-center gap-3.5 mb-3">
                 <div
-                  class="w-11 h-11 rounded-full bg-slate-600 text-white font-mono font-semibold text-sm flex items-center justify-center shrink-0"
+                  class="w-11 h-11 rounded-full bg-indigo-700 text-white font-mono font-semibold text-sm flex items-center justify-center shrink-0"
                 >
                   GF
                 </div>
                 <div>
-                  <h3 class="font-semibold text-gray-900 text-base">
+                  <h3 class="font-semibold text-slate-900 text-base">
                     Giulia F.
                   </h3>
                   <p class="text-xs font-mono text-slate-600">PhD Student</p>
                 </div>
               </div>
-              <p class="text-sm text-gray-600 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Automated STRIDE threat modeling and attack tree synthesis for
                 cloud-native systems.
               </p>
@@ -546,22 +789,22 @@
 
             <!-- Member Card 5: PhD Student -->
             <div
-              class="rounded-xl border border-gray-200 bg-[#fafafa] p-5 hover:border-gray-300 transition-colors"
+              class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors"
             >
               <div class="flex items-center gap-3.5 mb-3">
                 <div
-                  class="w-11 h-11 rounded-full bg-slate-600 text-white font-mono font-semibold text-sm flex items-center justify-center shrink-0"
+                  class="w-11 h-11 rounded-full bg-indigo-700 text-white font-mono font-semibold text-sm flex items-center justify-center shrink-0"
                 >
                   AT
                 </div>
                 <div>
-                  <h3 class="font-semibold text-gray-900 text-base">
+                  <h3 class="font-semibold text-slate-900 text-base">
                     Alessandro T.
                   </h3>
                   <p class="text-xs font-mono text-slate-600">PhD Student</p>
                 </div>
               </div>
-              <p class="text-sm text-gray-600 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 AI security governance, adversarial robustness, and trustworthy
                 machine learning pipelines.
               </p>
@@ -569,16 +812,16 @@
 
             <!-- Member Card 6: Master's Researcher -->
             <div
-              class="rounded-xl border border-gray-200 bg-[#fafafa] p-5 hover:border-gray-300 transition-colors"
+              class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors"
             >
               <div class="flex items-center gap-3.5 mb-3">
                 <div
-                  class="w-11 h-11 rounded-full bg-slate-500 text-white font-mono font-semibold text-sm flex items-center justify-center shrink-0"
+                  class="w-11 h-11 rounded-full bg-slate-600 text-white font-mono font-semibold text-sm flex items-center justify-center shrink-0"
                 >
                   SM
                 </div>
                 <div>
-                  <h3 class="font-semibold text-gray-900 text-base">
+                  <h3 class="font-semibold text-slate-900 text-base">
                     Sofia M.
                   </h3>
                   <p class="text-xs font-mono text-slate-600">
@@ -586,7 +829,7 @@
                   </p>
                 </div>
               </div>
-              <p class="text-sm text-gray-600 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 Byzantine fault-tolerant state machine replication and formal
                 model checking.
               </p>
@@ -600,22 +843,21 @@
       <!-- =================================================================== -->
       <section
         id="publications"
-        class="py-16 sm:py-20 border-b border-gray-200/80"
+        class="py-16 sm:py-20 bg-white border-b border-slate-200/80"
       >
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
+            class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
           >
-            <div>
-              <p
-                class="font-mono text-xs sm:text-sm text-[#822433] font-medium mb-2"
+            <div class="border-l-4 border-[#822433] pl-4">
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-[#822433]"
+                >Selected Output</span
               >
-                [publications]
-              </p>
               <h2
-                class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900"
+                class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1"
               >
-                Recent Publications
+                Publications
               </h2>
             </div>
 
@@ -623,27 +865,27 @@
             <div id="pub-filters" class="flex flex-wrap gap-2">
               <button
                 data-filter="all"
-                class="pub-filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-900 text-white transition-colors"
+                class="pub-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white transition-colors"
               >
                 All
               </button>
               <button
                 data-filter="distributed"
-                class="pub-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-gray-200 text-gray-600 hover:border-gray-300 transition-colors"
+                class="pub-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#f8fafc] border border-slate-200 text-slate-600 hover:border-slate-300 transition-colors"
               >
                 Distributed Systems
               </button>
               <button
                 data-filter="security"
-                class="pub-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-gray-200 text-gray-600 hover:border-gray-300 transition-colors"
+                class="pub-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#f8fafc] border border-slate-200 text-slate-600 hover:border-slate-300 transition-colors"
               >
                 Security &amp; Threat Modeling
               </button>
               <button
                 data-filter="ai"
-                class="pub-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-gray-200 text-gray-600 hover:border-gray-300 transition-colors"
+                class="pub-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#f8fafc] border border-slate-200 text-slate-600 hover:border-slate-300 transition-colors"
               >
-                AI Governance
+                AI &amp; Smart Contracts
               </button>
             </div>
           </div>
@@ -652,42 +894,58 @@
           <div id="pub-list" class="space-y-4">
             <!-- Publication 1 -->
             <article
-              class="pub-item bg-white rounded-xl border border-gray-200 p-5 sm:p-6 transition-all"
+              class="pub-item bg-[#f8fafc] rounded-2xl border border-slate-200 p-5 sm:p-6 transition-all"
               data-category="distributed"
             >
               <div
-                class="flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+                class="flex flex-col sm:flex-row sm:items-start justify-between gap-4"
               >
                 <div class="space-y-1.5">
                   <div class="flex items-center gap-2.5">
                     <span
-                      class="px-2 py-0.5 rounded bg-[#822433]/10 text-[#822433] font-mono text-xs font-semibold"
+                      class="px-2.5 py-0.5 rounded-md bg-[#822433]/10 text-[#822433] font-mono text-xs font-semibold"
                       >2026</span
                     >
-                    <span class="font-mono text-xs text-gray-500"
+                    <span class="font-mono text-xs text-slate-500"
                       >Distributed Systems</span
                     >
                   </div>
-                  <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                  <h3 class="text-base sm:text-lg font-semibold text-slate-900">
                     Adaptive Byzantine Consensus under Dynamic Network
                     Partitions
                   </h3>
-                  <p class="text-sm text-gray-600">L. B., S. M., and E. C.</p>
-                  <p class="text-xs font-mono text-gray-500">
-                    Proceedings of the International Conference on Dependable
-                    Systems and Networks (DSN)
+                  <p class="text-sm text-slate-600">L. B., S. M., and E. C.</p>
+                  <p class="text-xs font-mono text-slate-500">
+                    Proceedings of the IEEE/IFIP International Conference on
+                    Dependable Systems and Networks (DSN)
                   </p>
                 </div>
-                <div class="shrink-0 pt-1">
+                <div class="flex items-center gap-2 shrink-0 pt-1">
+                  <button
+                    type="button"
+                    onclick="toggleAbstract('abs-1', this)"
+                    class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-slate-300 transition-colors"
+                  >
+                    Abstract
+                  </button>
                   <button
                     type="button"
                     onclick="openBibtexModal('bib-1')"
-                    class="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-mono text-gray-700 hover:border-[#822433] hover:text-[#822433] transition-colors"
+                    class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-[#822433] hover:text-[#822433] transition-colors"
                   >
                     BibTeX
                   </button>
                 </div>
               </div>
+              <p
+                id="abs-1"
+                class="hidden mt-4 pt-3 border-t border-slate-200/80 text-sm text-slate-600 leading-relaxed"
+              >
+                We present an adaptive Byzantine Fault Tolerant (BFT) consensus
+                protocol that dynamically reconfigures quorum thresholds during
+                asymmetric network partitions, preserving safety guarantees
+                while minimizing recovery latency once connectivity is restored.
+              </p>
               <pre id="bib-1" class="hidden">
 @inproceedings{ds2_adaptive_bft_2026,
   title     = {Adaptive Byzantine Consensus under Dynamic Network Partitions},
@@ -700,41 +958,57 @@
 
             <!-- Publication 2 -->
             <article
-              class="pub-item bg-white rounded-xl border border-gray-200 p-5 sm:p-6 transition-all"
+              class="pub-item bg-[#f8fafc] rounded-2xl border border-slate-200 p-5 sm:p-6 transition-all"
               data-category="security"
             >
               <div
-                class="flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+                class="flex flex-col sm:flex-row sm:items-start justify-between gap-4"
               >
                 <div class="space-y-1.5">
                   <div class="flex items-center gap-2.5">
                     <span
-                      class="px-2 py-0.5 rounded bg-[#822433]/10 text-[#822433] font-mono text-xs font-semibold"
+                      class="px-2.5 py-0.5 rounded-md bg-[#822433]/10 text-[#822433] font-mono text-xs font-semibold"
                       >2025</span
                     >
-                    <span class="font-mono text-xs text-gray-500"
+                    <span class="font-mono text-xs text-slate-500"
                       >Security &amp; Threat Modeling</span
                     >
                   </div>
-                  <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                  <h3 class="text-base sm:text-lg font-semibold text-slate-900">
                     Automated Attack Graph Generation from STRIDE Models for
                     Smart Contract Ecosystems
                   </h3>
-                  <p class="text-sm text-gray-600">G. F., M. R., and E. C.</p>
-                  <p class="text-xs font-mono text-gray-500">
+                  <p class="text-sm text-slate-600">G. F., M. R., and E. C.</p>
+                  <p class="text-xs font-mono text-slate-500">
                     IEEE Transactions on Dependable and Secure Computing (TDSC)
                   </p>
                 </div>
-                <div class="shrink-0 pt-1">
+                <div class="flex items-center gap-2 shrink-0 pt-1">
+                  <button
+                    type="button"
+                    onclick="toggleAbstract('abs-2', this)"
+                    class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-slate-300 transition-colors"
+                  >
+                    Abstract
+                  </button>
                   <button
                     type="button"
                     onclick="openBibtexModal('bib-2')"
-                    class="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-mono text-gray-700 hover:border-[#822433] hover:text-[#822433] transition-colors"
+                    class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-[#822433] hover:text-[#822433] transition-colors"
                   >
                     BibTeX
                   </button>
                 </div>
               </div>
+              <p
+                id="abs-2"
+                class="hidden mt-4 pt-3 border-t border-slate-200/80 text-sm text-slate-600 leading-relaxed"
+              >
+                This paper introduces a formal pipeline that translates STRIDE
+                architectural threat models into weighted attack graphs,
+                enabling automated discovery of composable exploit chains across
+                interacting smart contracts.
+              </p>
               <pre id="bib-2" class="hidden">
 @article{ds2_stride_attack_graphs_2025,
   title   = {Automated Attack Graph Generation from STRIDE Models for Smart Contract Ecosystems},
@@ -747,42 +1021,58 @@
 
             <!-- Publication 3 -->
             <article
-              class="pub-item bg-white rounded-xl border border-gray-200 p-5 sm:p-6 transition-all"
+              class="pub-item bg-[#f8fafc] rounded-2xl border border-slate-200 p-5 sm:p-6 transition-all"
               data-category="ai"
             >
               <div
-                class="flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+                class="flex flex-col sm:flex-row sm:items-start justify-between gap-4"
               >
                 <div class="space-y-1.5">
                   <div class="flex items-center gap-2.5">
                     <span
-                      class="px-2 py-0.5 rounded bg-[#822433]/10 text-[#822433] font-mono text-xs font-semibold"
+                      class="px-2.5 py-0.5 rounded-md bg-[#822433]/10 text-[#822433] font-mono text-xs font-semibold"
                       >2025</span
                     >
-                    <span class="font-mono text-xs text-gray-500"
-                      >AI Governance</span
+                    <span class="font-mono text-xs text-slate-500"
+                      >AI &amp; Smart Contracts</span
                     >
                   </div>
-                  <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                  <h3 class="text-base sm:text-lg font-semibold text-slate-900">
                     Formalizing AI Security Governance: Auditability and
                     Resilience in Distributed ML
                   </h3>
-                  <p class="text-sm text-gray-600">A. T., M. R., and L. B.</p>
-                  <p class="text-xs font-mono text-gray-500">
+                  <p class="text-sm text-slate-600">A. T., M. R., and L. B.</p>
+                  <p class="text-xs font-mono text-slate-500">
                     ACM Conference on Computer and Communications Security (CCS)
                     Workshop on AI Security
                   </p>
                 </div>
-                <div class="shrink-0 pt-1">
+                <div class="flex items-center gap-2 shrink-0 pt-1">
+                  <button
+                    type="button"
+                    onclick="toggleAbstract('abs-3', this)"
+                    class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-slate-300 transition-colors"
+                  >
+                    Abstract
+                  </button>
                   <button
                     type="button"
                     onclick="openBibtexModal('bib-3')"
-                    class="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-mono text-gray-700 hover:border-[#822433] hover:text-[#822433] transition-colors"
+                    class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-[#822433] hover:text-[#822433] transition-colors"
                   >
                     BibTeX
                   </button>
                 </div>
               </div>
+              <p
+                id="abs-3"
+                class="hidden mt-4 pt-3 border-t border-slate-200/80 text-sm text-slate-600 leading-relaxed"
+              >
+                We propose a verifiable governance framework for distributed
+                machine learning pipelines that binds cryptographic audit trails
+                to model updates, ensuring compliance with emerging AI security
+                regulations.
+              </p>
               <pre id="bib-3" class="hidden">
 @inproceedings{ds2_ai_governance_2025,
   title     = {Formalizing AI Security Governance: Auditability and Resilience in Distributed ML},
@@ -798,66 +1088,53 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- FOOTER                                                                -->
+    <!-- 3-COLUMN ACADEMIC FOOTER                                              -->
     <!-- ===================================================================== -->
-    <footer id="contact" class="bg-white py-12 sm:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer id="contact" class="bg-[#f8fafc] py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-gray-200"
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-200"
         >
-          <!-- Group Info -->
-          <div class="md:col-span-2 space-y-3">
+          <!-- Column 1: Group & Location -->
+          <div class="space-y-3">
             <div class="flex items-center gap-2.5">
               <span
-                class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#822433] text-white font-mono font-semibold text-xs"
+                class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#822433] text-white font-mono font-semibold text-xs"
               >
                 DS²
               </span>
-              <span class="font-semibold text-gray-900"
-                >DS² — DS Square Research Group</span
+              <span class="font-semibold text-slate-900"
+                >DS² Research Group</span
               >
             </div>
-            <p class="text-sm text-gray-600 max-w-md leading-relaxed">
+            <p class="text-sm text-slate-600 leading-relaxed">
               Department of Computer, Control and Management Engineering
               (DIAG)<br />
               Sapienza University of Rome<br />
               Via Ariosto 25, 00185 Roma, Italy
             </p>
-            <div class="flex flex-wrap items-center gap-4 pt-1 text-sm">
-              <a
-                href="mailto:ds2-group@diag.uniroma1.it"
-                class="font-mono text-xs text-[#822433] hover:underline"
-              >
-                ds2-group@diag.uniroma1.it
-              </a>
-              <span class="text-gray-300">·</span>
-              <a
-                href="https://github.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-mono text-xs text-gray-600 hover:text-gray-900"
-              >
-                GitHub ↗
-              </a>
-            </div>
           </div>
 
-          <!-- Quick Links -->
+          <!-- Column 2: Navigation -->
           <div class="space-y-2.5">
-            <p class="font-mono text-xs text-gray-400 uppercase tracking-wider">
+            <p
+              class="font-mono text-xs text-slate-400 uppercase tracking-wider"
+            >
               Navigation
             </p>
-            <ul class="space-y-2 text-sm text-gray-600">
+            <ul class="space-y-2 text-sm text-slate-600">
               <li>
-                <a href="#about" class="hover:text-[#822433] transition-colors"
-                  >About</a
+                <a
+                  href="#pillars"
+                  class="hover:text-[#822433] transition-colors"
+                  >Research Pillars</a
                 >
               </li>
               <li>
                 <a
                   href="#projects"
                   class="hover:text-[#822433] transition-colors"
-                  >Projects</a
+                  >Selected Projects</a
                 >
               </li>
               <li>
@@ -876,10 +1153,39 @@
               </li>
             </ul>
           </div>
+
+          <!-- Column 3: Contact & Links -->
+          <div class="space-y-2.5">
+            <p
+              class="font-mono text-xs text-slate-400 uppercase tracking-wider"
+            >
+              Connect
+            </p>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li>
+                <a
+                  href="mailto:ds2-group@diag.uniroma1.it"
+                  class="font-mono text-xs text-[#822433] hover:underline"
+                >
+                  ds2-group@diag.uniroma1.it
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-xs text-slate-600 hover:text-slate-900"
+                >
+                  GitHub Organization ↗
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div
-          class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500"
+          class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500"
         >
           <p>
             © <span id="current-year"></span> DS² Research Group — Sapienza
@@ -1003,21 +1309,21 @@
 
           // Update active button styling
           filterButtons.forEach((b) => {
-            b.classList.remove("bg-gray-900", "text-white");
+            b.classList.remove("bg-slate-900", "text-white");
             b.classList.add(
-              "bg-white",
+              "bg-[#f8fafc]",
               "border",
-              "border-gray-200",
-              "text-gray-600",
+              "border-slate-200",
+              "text-slate-600",
             );
           });
           btn.classList.remove(
-            "bg-white",
+            "bg-[#f8fafc]",
             "border",
-            "border-gray-200",
-            "text-gray-600",
+            "border-slate-200",
+            "text-slate-600",
           );
-          btn.classList.add("bg-gray-900", "text-white");
+          btn.classList.add("bg-slate-900", "text-white");
 
           // Filter items
           pubItems.forEach((item) => {
@@ -1030,6 +1336,15 @@
           });
         });
       });
+
+      // Expandable Abstract Toggle
+      function toggleAbstract(id, btn) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isHidden = el.classList.contains("hidden");
+        el.classList.toggle("hidden");
+        btn.textContent = isHidden ? "Hide Abstract" : "Abstract";
+      }
 
       // BibTeX Modal Logic
       const bibtexModal = document.getElementById("bibtex-modal");
